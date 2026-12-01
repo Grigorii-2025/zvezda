@@ -178,7 +178,8 @@ const DATA = {
     {id:"first",  glyph:"1",  title:"Первая звезда",          how:"Зажечь свою первую звезду", auto:true},
     {id:"tried",  glyph:"◐",  title:"Ни одной тёмной звезды", how:"Взяться за каждую задачу созвездия", auto:true},
     {id:"full",   glyph:"★",  title:"Созвездие собрано",      how:"Зажечь все звёзды одного созвездия", auto:true},
-    {id:"hard",   glyph:"✱",  title:"Покоритель звёздочек",   how:"Решить задачу со звёздочкой", auto:true}
+    {id:"hard",   glyph:"✱",  title:"Покоритель звёздочек",   how:"Решить задачу со звёздочкой", auto:true},
+    {id:"beauty", glyph:"✦",  title:"Красивое решение",       how:"Найти решение, от которого загорается самая яркая звезда", auto:true}
   ],
   lessons: [
     {id:1, title:"Разминка для ума", sky:"Созвездие Смекалки",
@@ -420,16 +421,16 @@ function route(code){
 }
 const mark=(k,l,key)=>((k.lessons[l.id]||{}).marks||{})[key]||"open";
 function autoCounts(k){
-  let first=0,tried=0,full=0,hard=0;
+  let first=0,tried=0,full=0,hard=0,beauty=0;
   DATA.lessons.forEach(l=>{
     if(!l.hw.length) return;
     const ms=l.hw.map(t=>mark(k,l,t.k));
     if(ms.some(m=>ST[m].lit)) first=1;
     if(ms.every(m=>m!=="open")) tried++;
     if(ms.every(m=>ST[m].lit)) full++;
-    l.hw.forEach((t,i)=>{ if(t.star&&ST[ms[i]].lit) hard++; });
+    l.hw.forEach((t,i)=>{ if(t.star&&ST[ms[i]].lit) hard++; if(ms[i]==="idea") beauty++; });
   });
-  return {start:DATA.lessons.length?1:0,first,tried,full,hard};
+  return {start:DATA.lessons.length?1:0,first,tried,full,hard,beauty};
 }
 function totals(k){
   let lit=0,idea=0,fix=0,open=0;
